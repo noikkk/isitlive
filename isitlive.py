@@ -4,8 +4,10 @@ import os
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from time import perf_counter
-
 from curl_cffi import requests
+
+TIMEOUT = 20
+WORKERS = 10
 
 def load_endpoints():
     resp = requests.get(
@@ -42,10 +44,6 @@ if not ENDPOINTS:
 BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 STATE_FILE = Path(os.getenv("STATE_FILE", "state/state.json"))
-
-TIMEOUT = 20
-WORKERS = 10
-
 
 def endpoint_id(label):
     return hashlib.sha256(label.encode()).hexdigest()
