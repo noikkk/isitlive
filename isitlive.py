@@ -7,11 +7,22 @@ from time import perf_counter
 
 from curl_cffi import requests
 
+def load_endpoints():
+    resp = requests.get(
+        os.environ["PING_URLS"],
+        impersonate="chrome",
+        timeout=TIMEOUT,
+        verify=True,
+        allow_redirects=True,
+    )
+    resp.raise_for_status()
+    return resp.text.splitlines()
+
 ENDPOINTS = []
 
-for index, line in enumerate(os.environ["PING_URLS"].splitlines(), 1):
+for index, line in enumerate(load_endpoints(), 1):
     line = line.strip()
-    if not line:
+    if not line or line.startswith("#"):
         continue
 
     if "|" in line:
